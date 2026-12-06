@@ -81,7 +81,7 @@ public class MainApp extends Application {
         panelHasil.setPadding(new Insets(14, 16, 14, 16));
         tampilkanHasil("Hasil terjemahan", "Masukkan kata untuk melihat artinya.", false);
 
-        Label footer = new Label("Copyright by UMM 2026");
+        Label footer = new Label("Tugas Strukdat Kamus");
         footer.setStyle("-fx-font-size: 11px; -fx-text-fill: #64748B;");
 
         VBox root = new VBox(18, header, form, panelHasil, footer);
