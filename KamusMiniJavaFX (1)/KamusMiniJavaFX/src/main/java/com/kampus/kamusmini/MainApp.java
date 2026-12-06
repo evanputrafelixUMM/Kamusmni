@@ -28,107 +28,112 @@ public class MainApp extends Application {
     private final Map<String, String> kamus = new HashMap<>();
 
     private TextField inputKata;
-    private TextField outputArti;
+    private Label judulHasil;
+    private Label outputArti;
+    private VBox panelHasil;
 
     @Override
     public void start(Stage stage) {
         isiKamus();
 
-        // ----- Judul -----
         Label judul = new Label("Kamus Mini");
-        judul.setStyle("-fx-font-size: 26px;");
+        judul.setStyle(
+                "-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #182635;"
+        );
 
-        // ----- Form: Kata & Terjemahan -----
-        Label lblKata = new Label("Kata");
-        Label lblTerjemahan = new Label("Terjemahan");
-        lblKata.setStyle("-fx-font-size: 17px;");
-        lblTerjemahan.setStyle("-fx-font-size: 17px;");
+        Label subjudul = new Label("Inggris ke Indonesia");
+        subjudul.setStyle("-fx-font-size: 15px; -fx-text-fill: #475569;");
 
-        String gayaField = "-fx-background-color: #C5CBD9; -fx-border-color: black;"
-                + "-fx-border-width: 1.5; -fx-background-radius: 0; -fx-border-radius: 0;"
-                + "-fx-font-size: 14px;";
+        VBox header = new VBox(3, judul, subjudul);
+
+        Label labelKata = new Label("Kata bahasa Inggris");
+        labelKata.setStyle("-fx-font-weight: bold; -fx-font-size: 14px;");
 
         inputKata = new TextField();
-        inputKata.setPrefWidth(190);
-        inputKata.setStyle(gayaField);
+        inputKata.setPromptText("Masukkan kata bahasa Inggris");
+        inputKata.setPrefHeight(40);
+        inputKata.setStyle(
+                "-fx-background-color: white; -fx-background-radius: 6;"
+                + "-fx-border-color: #AAB4C0; -fx-border-radius: 6;"
+                + "-fx-padding: 8 12; -fx-font-size: 14px;"
+        );
+        labelKata.setLabelFor(inputKata);
+        HBox.setHgrow(inputKata, Priority.ALWAYS);
 
-        outputArti = new TextField();
-        outputArti.setPrefWidth(190);
-        outputArti.setEditable(false);
-        outputArti.setFocusTraversable(false);
-        outputArti.setStyle(gayaField);
+        Button tombolCari = new Button("Cari");
+        tombolCari.setPrefSize(85, 40);
+        tombolCari.setDefaultButton(true);
+        tombolCari.setStyle(
+                "-fx-background-color: #1478EA; -fx-background-radius: 6;"
+                + "-fx-text-fill: white; -fx-font-weight: bold;"
+                + "-fx-font-size: 14px; -fx-cursor: hand;"
+        );
+        tombolCari.setOnAction(e -> terjemahkan());
 
-        GridPane form = new GridPane();
-        form.setHgap(15);
-        form.setVgap(18);
-        form.add(lblKata, 0, 0);
-        form.add(inputKata, 1, 0);
-        form.add(lblTerjemahan, 0, 1);
-        form.add(outputArti, 1, 1);
-        form.setAlignment(Pos.CENTER);
+        HBox barisCari = new HBox(10, inputKata, tombolCari);
+        VBox form = new VBox(7, labelKata, barisCari);
 
-        // ----- Tombol -----
-        Button btnTerjemahkan = new Button("Terjemahkan");
-        btnTerjemahkan.setDefaultButton(true); // tekan Enter = klik tombol
-        btnTerjemahkan.setStyle("-fx-background-color: #7F7F7F; -fx-border-color: black;"
-                + "-fx-border-width: 1.5; -fx-background-radius: 0; -fx-border-radius: 0;"
-                + "-fx-cursor: hand;");
-        btnTerjemahkan.setOnAction(e -> terjemahkan());
+        judulHasil = new Label();
+        outputArti = new Label();
+        outputArti.setWrapText(true);
 
-        // ----- Footer -----
+        panelHasil = new VBox(5, judulHasil, outputArti);
+        panelHasil.setPadding(new Insets(14, 16, 14, 16));
+        tampilkanHasil("Hasil terjemahan", "Masukkan kata untuk melihat artinya.", false);
+
         Label footer = new Label("Copyright by UMM 2026");
-        footer.setStyle("-fx-font-size: 11px;");
+        footer.setStyle("-fx-font-size: 11px; -fx-text-fill: #64748B;");
 
-        Region spacer = new Region();
-        VBox.setVgrow(spacer, Priority.ALWAYS);
+        VBox root = new VBox(18, header, form, panelHasil, footer);
+        root.setPadding(new Insets(24));
+        root.setStyle("-fx-background-color: #F8FAFC; -fx-font-family: 'Segoe UI';");
 
-        VBox root = new VBox(30, judul, form, btnTerjemahkan, spacer, footer);
-        root.setAlignment(Pos.TOP_CENTER);
-        root.setPadding(new Insets(30, 20, 20, 20));
-        root.setStyle("-fx-background-color: #C5CBD9;");
-
-        Scene scene = new Scene(root, 380, 460);
         stage.setTitle("Kamus Mini");
+        stage.setScene(new Scene(root, 490, 320));
         stage.setResizable(false);
-        stage.setScene(scene);
         stage.show();
+        inputKata.requestFocus();
     }
 
-    /**
-     * Mencari kata di HashMap. Jika get() menghasilkan null,
-     * lempar KataTidakDitemukanException lalu tangani dengan catch.
-     */
     private void terjemahkan() {
-        String kata = inputKata.getText();
+        String kata = inputKata.getText().trim().toLowerCase(Locale.ROOT);
 
-        if (kata == null || kata.trim().isEmpty()) {
-            outputArti.clear();
-            tampilkanPeringatan("Silakan masukkan kata terlebih dahulu.");
+        if (kata.isEmpty()) {
+            tampilkanHasil("Kolom kata kosong",
+                    "Silakan masukkan kata terlebih dahulu.", true);
+            inputKata.requestFocus();
             return;
         }
 
-        String kataBersih = kata.trim().toLowerCase(Locale.ROOT);
-
         try {
-            String arti = kamus.get(kataBersih);
+            String arti = kamus.get(kata);
 
             if (arti == null) {
-                throw new KataTidakDitemukanException(kataBersih);
+                throw new KataTidakDitemukanException(kata);
             }
 
-            outputArti.setText(arti);
+            tampilkanHasil("Hasil terjemahan", arti, false);
         } catch (KataTidakDitemukanException ex) {
-            outputArti.clear();
-            tampilkanPeringatan("Kata tidak ada di kamus");
+            tampilkanHasil("Terjemahan tidak ditemukan",
+                    "Kata tidak ada di kamus", true);
         }
     }
 
-    private void tampilkanPeringatan(String pesan) {
-        Alert alert = new Alert(Alert.AlertType.WARNING);
-        alert.setTitle("Peringatan");
-        alert.setHeaderText(null);
-        alert.setContentText(pesan);
-        alert.showAndWait();
+    private void tampilkanHasil(String judul, String isi, boolean peringatan) {
+        String warnaPanel = peringatan ? "#FFE8D6" : "#E3F1FF";
+        String warnaJudul = peringatan ? "#9A3412" : "#334155";
+
+        panelHasil.setStyle(
+                "-fx-background-color: " + warnaPanel + "; -fx-background-radius: 8;"
+        );
+
+        judulHasil.setText(judul);
+        judulHasil.setStyle("-fx-font-size: 14px; -fx-text-fill: " + warnaJudul + ";");
+
+        outputArti.setText(isi);
+        outputArti.setStyle(
+                "-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #182635;"
+        );
     }
 
     private void isiKamus() {
