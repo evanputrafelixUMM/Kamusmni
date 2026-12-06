@@ -110,4 +110,5 @@ try {
 | `qwertyxyz` | Peringatan "Kata tidak ada di kamus" |
 | (kosong) | Peringatan agar mengisi kata |
 
-Copyright by UMM 2026
+Tugas Strukdat Kamus
+
