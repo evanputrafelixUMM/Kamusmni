@@ -24,6 +24,7 @@ Aplikasi GUI Java interaktif untuk mencari arti kata bahasa Inggris ke bahasa In
 - JavaFX 21 (diunduh otomatis oleh Maven)
 - Maven
 - IntelliJ IDEA
+- VScode
 
 ## Struktur Proyek
 
