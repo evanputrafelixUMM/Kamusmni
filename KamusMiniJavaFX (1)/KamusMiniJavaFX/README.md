@@ -6,8 +6,8 @@ Aplikasi GUI Java interaktif untuk mencari arti kata bahasa Inggris ke bahasa In
 
 | No. | Nama | NIM             | 
 |---|---|------------------------------|
-| 1 | Nama anggota 1 | 202510370110206 |
-| 2 | Nama anggota 2 | 202510370110207 |
+| 1 | Devinza Firdaus Ghozali   | 202510370110206 |
+| 2 | Muhammad Evan Putra Felix | 202510370110207 |
 
 
 ## Fitur
@@ -89,7 +89,6 @@ try {
 
 ## Screenshot
 
-Simpan screenshot di folder `screenshots/` dengan nama berikut.
 
 ### Tampilan utama
 ![Tampilan utama](screenshots/tampilan-utama.png)
