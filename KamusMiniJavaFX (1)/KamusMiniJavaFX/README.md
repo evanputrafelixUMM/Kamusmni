@@ -13,7 +13,7 @@ Aplikasi GUI Java interaktif untuk mencari arti kata bahasa Inggris ke bahasa In
 ## Fitur
 
 - **Cari arti kata** – ketik kata Inggris di kolom *Kata*, klik **Terjemahkan** (atau tekan Enter), arti tampil di kolom *Terjemahan*.
-- **HashMap** – 277 kosakata disimpan dalam `HashMap<String, String>` (syarat minimal 100). Pencarian memakai `get(k)`.
+- **HashMap** – 200 kosakata disimpan dalam `HashMap<String, String>` (syarat minimal 100). Pencarian memakai `get(k)`.
 - **Tidak case-sensitive** – `Apple`, `APPLE`, dan `apple` memberi hasil yang sama.
 - **Penanganan Exception** – jika `get(k)` bernilai `null`, program melempar `KataTidakDitemukanException`, lalu `catch` menampilkan peringatan **"Kata tidak ada di kamus"**.
 - **Validasi input kosong** – muncul peringatan jika kolom kata belum diisi.
